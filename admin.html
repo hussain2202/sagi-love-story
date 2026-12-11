@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم · قصة حبنا</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  :root{
+    --ink:#F6E8C8; --gold:#C9A227; --wine:#6B1F2E; --paper:#FBF4E4;
+    --line:rgba(201,162,39,.35); --muted:rgba(246,232,200,.62);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#0B0709; color:var(--ink);
+    font-family:"Cairo",system-ui,sans-serif; font-size:15px; line-height:1.7;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:32px 18px 80px}
+  h1{font-size:clamp(22px,3vw,30px); margin:0 0 4px}
+  .sub{color:var(--muted); font-size:13px; margin-bottom:26px}
+  .card{
+    background:linear-gradient(160deg,#150E11,#0E090C);
+    border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:18px;
+  }
+  .card h2{font-size:16px; margin:0 0 14px; color:var(--gold); font-weight:700}
+  label{display:block; font-size:12.5px; color:var(--muted); margin:12px 0 5px}
+  input[type=text],input[type=email],input[type=password],textarea{
+    width:100%; background:#0A0608; color:var(--ink); border:1px solid rgba(201,162,39,.28);
+    border-radius:9px; padding:10px 12px; font-family:inherit; font-size:14px; line-height:1.7;
+  }
+  textarea{min-height:92px; resize:vertical}
+  input:focus,textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,162,39,.12)}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  button{
+    font-family:inherit; font-size:14px; font-weight:700; cursor:pointer;
+    border-radius:10px; border:1px solid var(--gold); padding:11px 22px;
+    background:linear-gradient(#E3C25B,#C9A227); color:#2A1B06;
+  }
+  button.ghost{background:transparent; color:var(--ink); border-color:rgba(201,162,39,.45)}
+  button:disabled{opacity:.55; cursor:default}
+  .bar{display:flex; gap:12px; align-items:center; flex-wrap:wrap; position:sticky; bottom:0;
+    background:linear-gradient(180deg,rgba(11,7,9,.2),#0B0709 45%); padding:14px 0 4px; margin-top:8px}
+  .status{font-size:13px; color:var(--muted)}
+  .status.ok{color:#8FD8A0}
+  .status.err{color:#F08C8C}
+  .hidden{display:none!important}
+  .hint{font-size:12px; color:rgba(246,232,200,.45); margin-top:6px}
+  a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة تحكم الكتاب</h1>
+  <div class="sub">أي تعديل هنا بيتحفظ ويظهر فورًا على الموقع لكل الزوار.</div>
+
+  <div class="card" id="loginCard">
+    <h2>تسجيل الدخول</h2>
+    <label for="email">الإيميل</label>
+    <input type="email" id="email" autocomplete="username" placeholder="you@example.com">
+    <label for="pw">الباسورد</label>
+    <input type="password" id="pw" autocomplete="current-password">
+    <div class="bar">
+      <button id="btnLogin">دخول</button>
+      <span class="status" id="loginStatus"></span>
+    </div>
+  </div>
+
+  <div id="editor" class="hidden">
+    <div class="card">
+      <h2>بيانات عامة</h2>
+      <div class="row">
+        <div><label>الاسم (عربي)</label><input type="text" data-path="name.ar"></div>
+        <div><label>الاسم (إنجليزي)</label><input type="text" data-path="name.en"></div>
+      </div>
+      <div class="row">
+        <div><label>عنوان الكتاب (عربي)</label><input type="text" data-path="coverTitle.ar"></div>
+        <div><label>عنوان الكتاب (إنجليزي)</label><input type="text" data-path="coverTitle.en"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>الخطاب</h2>
+      <div class="row">
+        <div><label>التحية (عربي)</label><input type="text" data-path="letter.ar.greet"></div>
+        <div><label>التحية (إنجليزي)</label><input type="text" data-path="letter.en.greet"></div>
+      </div>
+      <div class="row">
+        <div><label>الفقرة الأولى (عربي)</label><textarea data-path="letter.ar.p1"></textarea></div>
+        <div><label>الفقرة الأولى (إنجليزي)</label><textarea data-path="letter.en.p1"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label>الفقرة الثانية (عربي)</label><textarea data-path="letter.ar.p2"></textarea></div>
+        <div><label>الفقرة الثانية (إنجليزي)</label><textarea data-path="letter.en.p2"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label>التوقيع (عربي)</label><input type="text" data-path="letter.ar.sig"></div>
+        <div><label>التوقيع (إنجليزي)</label><input type="text" data-path="letter.en.sig"></div>
+      </div>
+      <div class="row">
+        <div><label>التاريخ (عربي)</label><input type="text" data-path="letter.ar.date"></div>
+        <div><label>التاريخ (إنجليزي)</label><input type="text" data-path="letter.en.date"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>السؤال</h2>
+      <div class="row">
+        <div><label>عربي</label><textarea data-path="question.ar"></textarea></div>
+        <div><label>إنجليزي</label><textarea data-path="question.en"></textarea></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>القصيدة</h2>
+      <div class="row">
+        <div><label>العنوان (عربي)</label><input type="text" data-path="pages.0.ar.title"></div>
+        <div><label>العنوان (إنجليزي)</label><input type="text" data-path="pages.0.en.title"></div>
+      </div>
+      <div class="row">
+        <div><label>الإهداء (عربي)</label><textarea data-path="pages.0.ar.ded"></textarea></div>
+        <div><label>الإهداء (إنجليزي)</label><textarea data-path="pages.0.en.ded"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label>الأبيات (عربي) — سطر لكل بيت</label><textarea data-path="pages.0.ar.lines" data-type="lines" style="min-height:150px"></textarea></div>
+        <div><label>الأبيات (إنجليزي) — سطر لكل بيت</label><textarea data-path="pages.0.en.lines" data-type="lines" style="min-height:150px"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label>المقطع الأخير (عربي) — سطر لكل بيت</label><textarea data-path="pages.0.ar.body" data-type="lines" style="min-height:120px"></textarea></div>
+        <div><label>المقطع الأخير (إنجليزي) — سطر لكل بيت</label><textarea data-path="pages.0.en.body" data-type="lines" style="min-height:120px"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label>التوقيع (عربي)</label><input type="text" data-path="pages.0.ar.sig"></div>
+        <div><label>التوقيع (إنجليزي)</label><input type="text" data-path="pages.0.en.sig"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>الذكريات</h2>
+      <div class="row">
+        <div><label>العنوان (عربي)</label><input type="text" data-path="pages.1.ar.title"></div>
+        <div><label>العنوان (إنجليزي)</label><input type="text" data-path="pages.1.en.title"></div>
+      </div>
+      <div class="row">
+        <div><label>السطر الصغير (عربي)</label><input type="text" data-path="pages.1.ar.sub"></div>
+        <div><label>السطر الصغير (إنجليزي)</label><input type="text" data-path="pages.1.en.sub"></div>
+      </div>
+      <div class="row">
+        <div><label>النص (عربي)</label><textarea data-path="pages.1.ar.text"></textarea></div>
+        <div><label>النص (إنجليزي)</label><textarea data-path="pages.1.en.text"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label>التاريخ والمكان (عربي)</label><input type="text" data-path="pages.1.ar.date"></div>
+        <div><label>التاريخ والمكان (إنجليزي)</label><input type="text" data-path="pages.1.en.date"></div>
+      </div>
+      <div class="row">
+        <div><label>صورة الغروب — العنوان (عربي)</label><input type="text" data-path="pages.1.ar.big"></div>
+        <div><label>صورة الغروب — العنوان (إنجليزي)</label><input type="text" data-path="pages.1.en.big"></div>
+      </div>
+      <div class="row">
+        <div><label>تاريخ صورة الغروب (عربي)</label><input type="text" data-path="pages.1.ar.bigDate"></div>
+        <div><label>تاريخ صورة الغروب (إنجليزي)</label><input type="text" data-path="pages.1.en.bigDate"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>حاجات بحبها فيكي</h2>
+      <div class="row">
+        <div><label>العنوان (عربي)</label><input type="text" data-path="pages.4.ar.title"></div>
+        <div><label>العنوان (إنجليزي)</label><input type="text" data-path="pages.4.en.title"></div>
+      </div>
+      <div class="row">
+        <div><label>القائمة (عربي) — سطر لكل حاجة</label><textarea data-path="pages.4.ar.items" data-type="lines" style="min-height:170px"></textarea></div>
+        <div><label>القائمة (إنجليزي) — سطر لكل حاجة</label><textarea data-path="pages.4.en.items" data-type="lines" style="min-height:170px"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label>عنوان الرسالة المقفولة (عربي)</label><input type="text" data-path="pages.4.ar.letterTitle"></div>
+        <div><label>عنوان الرسالة المقفولة (إنجليزي)</label><input type="text" data-path="pages.4.en.letterTitle"></div>
+      </div>
+      <div class="row">
+        <div><label>نص الرسالة المقفولة (عربي)</label><textarea data-path="pages.4.ar.letterBody"></textarea></div>
+        <div><label>نص الرسالة المقفولة (إنجليزي)</label><textarea data-path="pages.4.en.letterBody"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label>توقيع الرسالة (عربي)</label><input type="text" data-path="pages.4.ar.letterSig"></div>
+        <div><label>توقيع الرسالة (إنجليزي)</label><input type="text" data-path="pages.4.en.letterSig"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>الصور</h2>
+      <label>صورة أ</label><input type="text" data-path="photos.a">
+      <label>صورة ب</label><input type="text" data-path="photos.b">
+      <label>صورة ج</label><input type="text" data-path="photos.c">
+      <label>صورة د</label><input type="text" data-path="photos.d">
+      <label>صورة هـ</label><input type="text" data-path="photos.e">
+      <div class="hint">اكتب مسار الصورة داخل الموقع (مثال: img/mock-beach.jpg) أو لينك كامل يبدأ بـ https://</div>
+    </div>
+
+    <div class="card">
+      <h2>باسورد الكتاب</h2>
+      <label>باسورد جديد (سيبه فاضي لو مش عايز تغيره)</label>
+      <input type="text" id="newPw" placeholder="مثال: 12/12/2026">
+      <div class="hint">بيتخزن مشفّر (SHA-256)، ومش بيظهر لحد.</div>
+    </div>
+
+    <div class="bar">
+      <button id="btnSave">حفظ التعديلات</button>
+      <button class="ghost" id="btnReload">إلغاء ورجوع للمحفوظ</button>
+      <button class="ghost" id="btnLogout">خروج</button>
+      <span class="status" id="saveStatus"></span>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/content.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/admin.js?v=3"></script>
+</body>
+</html>

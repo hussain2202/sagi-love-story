@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08060A">
+<meta name="robots" content="noindex,nofollow">
+<title>Our Love Story</title>
+<meta name="description" content="A story written just for you.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=2">
+</head>
+<body>
+<div class="app">
+  <div class="bokeh"></div><div class="vign"></div><div class="grain"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">&#9829;</div>
+        <div class="brand-txt" data-t="brand">Our Love Story</div>
+      </div>
+      <div class="chrome-right">
+        <span class="pill hide-m" id="stepPill"><span class="dot"></span><span data-t="locked">Chapter I · Locked</span></span>
+        <div class="lang">
+          <button data-lang="en" class="on">EN</button>
+          <button data-lang="ar">AR</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. LOCKED BOOK -->
+    <section class="screen on" id="s-intro">
+      <div class="hero">
+        <div>
+          <div class="eyebrow" data-t="heroEyebrow"></div>
+          <h1 class="gold-text" data-t="heroTitle"></h1>
+          <p data-t="heroBody"></p>
+          <div class="hero-cta">
+            <button class="btn btn-gold" id="btnOpenLetter" data-t="openLetter"></button>
+            <span class="tiny muted" data-t="steps3"></span>
+          </div>
+          <div class="divider"><i></i><b></b><i></i></div>
+          <div class="tiny muted" style="margin-top:16px;letter-spacing:.14em;text-transform:uppercase" data-t="sealed"></div>
+        </div>
+        <div class="hero-book">
+          <div class="book" id="book">
+            <div class="pages"></div>
+            <div class="cover">
+              <div class="leather"></div><div class="spine"></div>
+              <div class="foil" data-t="coverTitle"></div>
+              <div class="for-name" id="coverName"></div>
+              <div class="clasp"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LETTER -->
+    <section class="screen" id="s-letter">
+      <div class="letter-stage">
+        <div>
+          <div class="eyebrow" data-t="letterEyebrow"></div>
+          <h2 class="serif" style="font-size:clamp(24px,3vw,44px);line-height:1.16;margin-top:14px" data-t="letterTitle"></h2>
+          <div class="steps">
+            <div class="step on"><b>1</b><span data-t="step1"></span></div>
+            <div class="step"><b>2</b><span data-t="step2"></span></div>
+            <div class="step"><b>3</b><span data-t="step3"></span></div>
+          </div>
+        </div>
+        <div>
+          <article class="letter-paper">
+            <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+            <div class="eyebrow" style="font-size:10px;color:rgba(120,80,45,.85)" data-t="letterEyebrow2">A letter, for you</div>
+            <div class="script" id="letterGreet" style="font-size:clamp(32px,3.4vw,42px);color:#6B2A38;margin-top:10px"></div>
+            <div class="letter-body" id="letterBody"></div>
+            <div class="letter-sig" id="letterSig"></div>
+            <div class="tiny" id="letterDate" style="color:rgba(90,64,40,.6);letter-spacing:.18em;text-transform:uppercase;margin-top:6px"></div>
+          </article>
+          <div style="margin-top:22px">
+            <button class="btn btn-gold" id="btnToQuestion" data-t="cont"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. QUESTION -->
+    <section class="screen" id="s-question">
+      <div class="center-screen">
+        <div class="qcard">
+          <div style="margin:0 auto;width:70px;height:70px;border-radius:50%;border:1px solid rgba(217,185,120,.4);display:grid;place-items:center;background:radial-gradient(circle,rgba(217,185,120,.16),transparent 70%);font-size:24px;color:#E8C88C">&#9829;</div>
+          <div class="eyebrow" style="margin-top:24px" data-t="qEyebrow"></div>
+          <h2 id="questionText"></h2>
+          <div class="divider"><i></i><b></b><i></i></div>
+          <div class="panel">
+            <button class="btn btn-gold" id="btnYes" data-t="yes"></button>
+            <button class="btn btn-outline" id="btnLater" data-t="later"></button>
+            <div class="hint"><span style="width:5px;height:5px;border-radius:50%;background:rgba(217,185,120,.8)"></span><span data-t="savedPrivately"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4a. YES -->
+    <section class="screen" id="s-yes">
+      <div class="center-screen">
+        <div class="qcard">
+          <div style="margin:0 auto;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,rgba(217,138,158,.3),transparent 70%);display:grid;place-items:center;font-size:34px;color:#F0B6C4">&#9829;</div>
+          <h2 class="gold-text" data-t="yesTitle"></h2>
+          <p class="muted" style="margin-top:16px;font-size:15px;line-height:1.8" data-t="yesBody"></p>
+          <div class="panel"><button class="btn btn-outline" id="btnToPassword" data-t="pwLabel2">I have the secret word</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b. LATER -->
+    <section class="screen" id="s-later">
+      <div class="center-screen">
+        <div class="qcard">
+          <div style="margin:0 auto;width:86px;height:86px;border-radius:50%;border:1px solid rgba(217,185,120,.3);display:grid;place-items:center;font-size:28px;color:#E8C88C">&#9834;</div>
+          <h2 data-t="laterTitle"></h2>
+          <p class="muted" style="margin-top:16px;font-size:15px;line-height:1.8" data-t="laterBody"></p>
+          <div class="panel"><button class="btn btn-outline" id="btnBackHome" data-t="cont">Back to the book</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PASSWORD -->
+    <section class="screen" id="s-password">
+      <div class="center-screen">
+        <div class="qcard">
+          <div style="margin:0 auto;width:76px;height:76px;border-radius:14px;background:linear-gradient(160deg,#F0DCA8,#C6A260 45%,#8C6E36);position:relative;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.65)">
+            <span style="position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;background:#2A1607"></span>
+            <span style="position:absolute;left:50%;top:52%;transform:translateX(-50%);width:8px;height:20px;background:#2A1607;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)"></span>
+          </div>
+          <div class="eyebrow" style="margin-top:22px" data-t="pwEyebrow"></div>
+          <h2 class="gold-text" data-t="pwTitle"></h2>
+          <p class="muted" style="margin-top:14px;font-size:14.5px;line-height:1.8;max-width:470px;margin-inline:auto" data-t="pwBody"></p>
+          <div class="panel">
+            <div class="eyebrow" style="font-size:10px;text-align:start" data-t="pwLabel"></div>
+            <div class="pin" id="pin">
+              <input class="wide" id="pinInput" maxlength="24" inputmode="text" autocomplete="off" dir="ltr" aria-label="password">
+            </div>
+            <div class="err" id="pinErr"></div>
+            <button class="btn btn-gold" id="btnUnlock" style="margin-top:10px" data-t="pwBtn"></button>
+            <div class="hint"><span data-t="remember"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE BOOK -->
+    <section class="screen" id="s-book">
+      <div class="reader">
+        <div class="chapters" id="chapters"></div>
+        <div class="spread" id="spread"></div>
+        <div class="nav-row">
+          <button class="round" id="btnPrev" aria-label="Previous">&#8592;</button>
+          <div class="dots" id="dots"></div>
+          <button class="round" id="btnNext" aria-label="Next">&#8594;</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="heartpop" id="heartpop"></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/content.js"></script>
+<script src="js/firebase.js?v=2"></script>
+<script src="js/telegram.js"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>
